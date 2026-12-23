@@ -1,1752 +1,272 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> kh Diabetes</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #4ca1af;
-            --primary-light: #82b9c5;
-            --primary-dark: #2a6b9c;
-            --secondary: #a5dee5;
-            --accent: #ff6b6b;
-            --light: #f8f9fa;
-            --light-green: #e8f5e9;
-            --light-blue: #e3f2fd;
-            --dark: #343a40;
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
-            --border: #dee2e6;
-        }
-        
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
-            color: var(--dark);
-            line-height: 1.6;
-            min-height: 100vh;
-            padding: 20px;
-            direction: rtl;
-            position: relative;
-            overflow-x: hidden;
-        }
-        
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            z-index: -1;
-        }
-        
-        .health-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            position: relative;
-            backdrop-filter: blur(10px);
-            animation: fadeIn 0.8s ease-out;
-        }
-        
-        .health-header {
-            background: linear-gradient(to right, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 40px 25px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border-radius: 0 0 30px 30px;
-        }
-        
-        .health-header::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" fill="white"/></svg>');
-            opacity: 0.1;
-        }
-        
-        .health-header h1 {
-            font-size: 32px;
-            margin-bottom: 15px;
-            position: relative;
-            animation: slideDown 0.8s ease-out;
-        }
-        
-        .health-header p {
-            font-size: 18px;
-            opacity: 0.9;
-            position: relative;
-            animation: slideUp 0.8s ease-out;
-        }
-        
-        .health-nav {
-            background-color: var(--primary-light);
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            border-radius: 20px;
-            margin: 15px;
-            animation: fadeIn 1s ease-out;
-        }
-        
-        .health-nav a {
-            color: white;
-            text-decoration: none;
-            padding: 10px 20px;
-            border-radius: 25px;
-            transition: all 0.3s;
-            font-weight: 500;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .health-nav a::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateX(-100%);
-            transition: transform 0.3s;
-            z-index: 0;
-        }
-        
-        .health-nav a:hover::before, .health-nav a.active::before {
-            transform: translateX(0);
-        }
-        
-        .health-nav a:hover, .health-nav a.active {
-            background-color: white;
-            color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .health-content {
-            display: flex;
-            flex-wrap: wrap;
-            min-height: 500px;
-        }
-        
-        .nutrition-guide {
-            flex: 1;
-            min-width: 300px;
-            padding: 25px;
-            background-color: var(--light-green);
-            display: none;
-            border-radius: 20px;
-            margin: 15px;
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        .calculator-section {
-            flex: 2;
-            min-width: 500px;
-            padding: 25px;
-            background-color: white;
-            display: none;
-            border-radius: 20px;
-            margin: 15px;
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        .food-types-section {
-            flex: 1;
-            min-width: 300px;
-            padding: 25px;
-            background-color: var(--light-blue);
-            display: none;
-            border-radius: 20px;
-            margin: 15px;
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        .history-section {
-            flex: 1;
-            min-width: 300px;
-            padding: 25px;
-            background-color: var(--light);
-            display: none;
-            border-radius: 20px;
-            margin: 15px;
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        .tips-section {
-            flex: 1;
-            min-width: 300px;
-            padding: 25px;
-            background-color: #fff9e6;
-            display: none;
-            border-radius: 20px;
-            margin: 15px;
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        .welcome-section {
-            flex: 1;
-            padding: 40px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
-            border-radius: 20px;
-            margin: 15px;
-            animation: fadeIn 0.8s ease-out;
-        }
-        
-        .welcome-section h2 {
-            color: var(--primary-dark);
-            margin-bottom: 20px;
-            font-size: 32px;
-        }
-        
-        .welcome-section p {
-            font-size: 18px;
-            max-width: 600px;
-            margin-bottom: 30px;
-        }
-        
-        .welcome-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 30px;
-        }
-        
-        .welcome-feature {
-            background: rgba(255, 255, 255, 0.8);
-            padding: 20px;
-            border-radius: 15px;
-            width: 250px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: all 0.3s;
-            backdrop-filter: blur(5px);
-        }
-        
-        .welcome-feature:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        }
-        
-        .welcome-feature i {
-            font-size: 40px;
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-        
-        .guide-card {
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            border-right: 4px solid var(--primary);
-            transition: all 0.3s;
-            backdrop-filter: blur(5px);
-        }
-        
-        .guide-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        }
-        
-        .guide-card h3 {
-            color: var(--primary-dark);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .guide-card h3 i {
-            color: var(--primary);
-        }
-        
-        .food-list {
-            list-style-type: none;
-            margin-top: 15px;
-        }
-        
-        .food-list li {
-            padding: 8px 0;
-            border-bottom: 1px dashed var(--border);
-            display: flex;
-            justify-content: space-between;
-            transition: all 0.3s;
-        }
-        
-        .food-list li:hover {
-            background-color: rgba(255, 255, 255, 0.5);
-            padding-right: 10px;
-        }
-        
-        .food-list li:last-child {
-            border-bottom: none;
-        }
-        
-        .food-name {
-            font-weight: 500;
-        }
-        
-        .food-carbs {
-            color: var(--primary-dark);
-            font-weight: 700;
-        }
-        
-        .section-title {
-            font-size: 24px;
-            color: var(--primary-dark);
-            margin: 20px 0 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--secondary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .section-title i {
-            color: var(--primary);
-        }
-        
-        .input-group {
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--dark);
-        }
-        
-        input, select {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            font-family: 'Tajawal', sans-serif;
-            font-size: 16px;
-            transition: all 0.3s;
-            background: rgba(255, 255, 255, 0.8);
-        }
-        
-        input:focus, select:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(76, 161, 175, 0.2);
-            transform: scale(1.02);
-        }
-        
-        .meal-container {
-            background: var(--light-blue);
-            padding: 15px;
-            border-radius: 15px;
-            margin-bottom: 15px;
-            border-right: 4px solid var(--primary);
-            transition: all 0.3s;
-        }
-        
-        .meal-container:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
-        .meal-title {
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn {
-            background: linear-gradient(to right, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: 'Tajawal', sans-serif;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateX(-100%);
-            transition: transform 0.3s;
-        }
-        
-        .btn:hover::before {
-            transform: translateX(0);
-        }
-        
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .btn-secondary {
-            background: #6c757d;
-        }
-        
-        .btn-success {
-            background: var(--success);
-        }
-        
-        .btn-danger {
-            background: var(--danger);
-            padding: 8px 15px;
-            font-size: 14px;
-        }
-        
-        .btn-calculate {
-            width: 100%;
-            padding: 15px;
-            font-size: 18px;
-            margin-top: 20px;
-            background: linear-gradient(to right, var(--primary-dark), var(--primary));
-        }
-        
-        .result-container {
-            display: none;
-            background: var(--light);
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: 30px;
-            text-align: center;
-            border: 2px dashed var(--success);
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        .result-title {
-            font-size: 22px;
-            color: var(--success);
-            margin-bottom: 15px;
-        }
-        
-        .insulin-dose {
-            font-size: 42px;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 15px 0;
-            animation: pulse 1.5s infinite;
-        }
-        
-        .units {
-            font-size: 20px;
-            color: var(--dark);
-        }
-        
-        .disclaimer {
-            background: #fff9e6;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 30px;
-            font-size: 14px;
-            color: #856404;
-            border-right: 4px solid #ffc107;
-        }
-        
-        .error {
-            color: var(--danger);
-            font-size: 14px;
-            margin-top: 5px;
-            display: none;
-        }
-        
-        .success-message {
-            color: var(--success);
-            font-size: 14px;
-            margin-top: 5px;
-            display: none;
-        }
-        
-        .calculation-steps {
-            background: #e9ecef;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 20px;
-            font-size: 14px;
-            display: none;
-            animation: fadeIn 0.5s ease-out;
-        }
-        
-        .food-manager {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 15px;
-            border-right: 4px solid var(--secondary);
-            margin: 20px 0;
-            display: none;
-        }
-        
-        .custom-foods-list {
-            margin-top: 15px;
-        }
-        
-        .custom-foods-list ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        
-        .custom-foods-list li {
-            background: white;
-            padding: 10px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s;
-        }
-        
-        .custom-foods-list li:hover {
-            transform: translateX(-5px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        
-        .custom-factor {
-            display: none;
-            margin-top: 10px;
-        }
-        
-        .meal-tabs {
-            display: flex;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--secondary);
-        }
-        
-        .meal-tab {
-            padding: 10px 20px;
-            cursor: pointer;
-            background: #e9ecef;
-            border-radius: 10px 10px 0 0;
-            margin-left: 5px;
-            transition: all 0.3s;
-        }
-        
-        .meal-tab:hover {
-            background: var(--primary-light);
-            color: white;
-        }
-        
-        .meal-tab.active {
-            background: var(--primary);
-            color: white;
-        }
-        
-        .meal-content {
-            display: none;
-        }
-        
-        .meal-content.active {
-            display: block;
-        }
-        
-        .settings-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-            justify-content: center;
-        }
-        
-        .settings-buttons .btn {
-            padding: 8px 15px;
-            font-size: 14px;
-        }
-        
-        .history-container {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: 20px;
-            border-right: 4px solid var(--primary-light);
-        }
-        
-        .history-list {
-            max-height: 300px;
-            overflow-y: auto;
-            margin-top: 15px;
-        }
-        
-        .history-item {
-            background: white;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-        }
-        
-        .history-item:hover {
-            transform: translateX(-5px);
-            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
-        }
-        
-        .history-date {
-            font-weight: bold;
-            color: var(--primary-dark);
-        }
-        
-        .history-dose {
-            color: var(--primary);
-            font-weight: bold;
-            margin: 5px 0;
-        }
-        
-        /* Food Manager Styles */
-        .food-manager-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-        
-        .food-manager-header h3 {
-            margin: 0;
-        }
-        
-        .food-manager-form {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 15px;
-        }
-        
-        .food-manager-form input {
-            flex: 1;
-            min-width: 150px;
-        }
-        
-        .food-manager-form select {
-            flex: 1;
-            min-width: 150px;
-        }
-        
-        .custom-food-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            background: white;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .custom-food-info {
-            flex: 1;
-        }
-        
-        .custom-food-actions {
-            display: flex;
-            gap: 5px;
-        }
-        
-        .custom-food-name {
-            font-weight: bold;
-        }
-        
-        .custom-food-factor {
-            color: var(--primary);
-            font-size: 14px;
-        }
-        
-        /* Food Selection Styles */
-        .food-selection-container {
-            margin-top: 15px;
-        }
-        
-        .food-selection-list {
-            max-height: 200px;
-            overflow-y: auto;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px;
-            margin-top: 10px;
-            background: white;
-        }
-        
-        .food-selection-item {
-            padding: 8px;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: all 0.2s;
-        }
-        
-        .food-selection-item:hover {
-            background-color: var(--light-blue);
-        }
-        
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        @keyframes slideDown {
-            from { transform: translateY(-20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
-        
-        .bounce {
-            animation: bounce 1s;
-        }
-        
-        @media (max-width: 900px) {
-            .health-content {
-                flex-direction: column;
-            }
-            
-            .nutrition-guide, .calculator-section, .food-types-section, .history-section, .tips-section {
-                min-width: 100%;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .health-header {
-                padding: 30px 20px;
-            }
-            
-            .health-header h1 {
-                font-size: 28px;
-            }
-            
-            .health-nav {
-                flex-direction: column;
-                gap: 10px;
-                align-items: center;
-            }
-            
-            .health-nav a {
-                width: 100%;
-                text-align: center;
-            }
-            
-            .section-title {
-                font-size: 22px;
-            }
-            
-            .settings-buttons {
-                flex-direction: column;
-            }
-            
-            .meal-tabs {
-                flex-direction: column;
-            }
-            
-            .meal-tab {
-                margin-bottom: 5px;
-                margin-left: 0;
-                border-radius: 5px;
-            }
-            
-            .welcome-feature {
-                width: 100%;
-            }
-            
-            .food-manager-form {
-                flex-direction: column;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معاينة الخطوط — Bold Arabic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700;800&family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700;800&family=Readex+Pro:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #dfe7f2;
+    color: #1b2430;
+    padding: 30px 20px 60px;
+    min-height: 100vh;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  h1.page-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  p.page-sub {
+    text-align: center;
+    font-size: 13px;
+    color: #6f7d92;
+    margin-bottom: 30px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #dfe7f2;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow:
+      inset 8px 8px 16px rgba(150, 167, 192, 0.65),
+      inset -8px -8px 16px rgba(255, 255, 255, 0.92),
+      0 0 0 1px rgba(255, 255, 255, 0.65);
+  }
+
+  .card h2 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .card .label {
+    font-size: 11px;
+    color: #6f7d92;
+    margin-bottom: 16px;
+    direction: ltr;
+    text-align: left;
+    font-family: sans-serif;
+  }
+
+  .sample { margin-bottom: 16px; }
+  .sample .meta {
+    font-size: 10.5px;
+    color: #6f7d92;
+    margin-bottom: 4px;
+    font-family: sans-serif;
+  }
+
+  .sample .ar-big { font-size: 26px; font-weight: 800; line-height: 1.4; }
+  .sample .ar-normal { font-size: 15px; font-weight: 600; line-height: 1.9; }
+  .sample .ar-small { font-size: 13px; font-weight: 500; line-height: 1.8; }
+
+  /* ===== الخطوط ===== */
+
+  .font-plex { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+  .font-noto { font-family: 'Noto Sans Arabic', sans-serif; }
+  .font-tajawal { font-family: 'Tajawal', sans-serif; }
+  .font-almarai { font-family: 'Almarai', sans-serif; }
+  .font-readex { font-family: 'Readex Pro', sans-serif; }
+  .font-kufi { font-family: 'Noto Kufi Arabic', sans-serif; }
+  .font-lalezar { font-family: 'Lalezar', sans-serif; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+    font-family: sans-serif;
+  }
+  .badge-bold { background: rgba(22, 163, 74, 0.15); color: #16a34a; }
+  .badge-heavy { background: rgba(234, 179, 8, 0.18); color: #a16207; }
+  .badge-title { background: rgba(168, 85, 247, 0.15); color: #7e22ce; }
+
+  .note {
+    max-width: 900px;
+    margin: 30px auto 0;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.9;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  .note code {
+    background: rgba(0, 0, 0, 0.06);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    direction: ltr;
+    display: inline-block;
+  }
+</style>
 </head>
 <body>
-    <div class="health-container">
-        <div class="health-header">
-            <h1><i class="fas fa-apple-alt"></i> التغذية المتوازنة لمرضى السكري</h1>
-            <p>دليلك الشامل للطعام الصحي وحساب جرعات الأنسولين</p>
-        </div>
-        
-        <div class="health-nav">
-            <a href="#" class="active" onclick="showSection('welcome')"><i class="fas fa-home"></i> الرئيسية</a>
-            <a href="#" onclick="showSection('foodTypes')"><i class="fas fa-utensils"></i> أنواع الطعام</a>
-            <a href="#" onclick="showSection('calculator')"><i class="fas fa-calculator"></i> الحاسبة</a>
-            <a href="#" onclick="showSection('history')"><i class="fas fa-history"></i> السجل</a>
-            <a href="#" onclick="showSection('tips')"><i class="fas fa-book"></i> نصائح غذائية</a>
-        </div>
-        
-        <div class="health-content">
-            <!-- قسم الترحيب -->
-            <div class="welcome-section" id="welcomeSection">
-                <h2>مرحباً بك في حاسبة الأنسولين</h2>
-                <p>هذا التطبيق يساعدك على حساب جرعة الأنسولين المناسبة بناءً على طعامك وقراءات السكر في الدم، بالإضافة إلى توفير معلومات غذائية مهمة لمرضى السكري.</p>
-                
-                <div class="welcome-features">
-                    <div class="welcome-feature">
-                        <i class="fas fa-utensils"></i>
-                        <h3>أنواع الطعام</h3>
-                        <p>تعرف على الأطعمة المناسبة وغير المناسبة لمرضى السكري</p>
-                    </div>
-                    
-                    <div class="welcome-feature">
-                        <i class="fas fa-calculator"></i>
-                        <h3>حاسبة الأنسولين</h3>
-                        <p>احسب جرعة الأنسولين المناسبة بناءً على طعامك</p>
-                    </div>
-                    
-                    <div class="welcome-feature">
-                        <i class="fas fa-history"></i>
-                        <h3>السجل</h3>
-                        <p>احتفظ بسجل لجرعات الأنسولين السابقة</p>
-                    </div>
-                    
-                    <div class="welcome-feature">
-                        <i class="fas fa-lightbulb"></i>
-                        <h3>نصائح غذائية</h3>
-                        <p>احصل على نصائح مهمة لل التعايش مع السكري</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- قسم أنواع الطعام -->
-            <div class="food-types-section" id="foodTypesSection">
-                <h2 class="section-title"><i class="fas fa-utensils"></i> أنواع الطعام لمرضى السكري</h2>
-                
-                <div class="guide-card">
-                    <h3><i class="fas fa-check-circle" style="color: green;"></i> أغذية مناسبة لمرضى السكري</h3>
-                    <p>هذه قائمة بالأطعمة المناسبة التي تساعد في السيطرة على مستوى السكر في الدم:</p>
-                    <ul class="food-list">
-                        <li><span class="food-name">الخضروات الورقية</span> <span class="food-carbs">منخفضة الكربوهيدرات</span></li>
-                        <li><span class="food-name">البروتينات الخالية من الدهون</span> <span class="food-carbs">0g كارب</span></li>
-                        <li><span class="food-name">الحبوب الكاملة</span> <span class="food-carbs">15g كارب/حصة</span></li>
-                        <li><span class="food-name">الفواكه قليلة السكر</span> <span class="food-carbs">15g كارب/حصة</span></li>
-                        <li><span class="food-name">المكسرات غير المملحة</span> <span class="food-carbs">منخفضة الكربوهيدرات</span></li>
-                        <li><span class="food-name">الأسماك الغنية بأوميغا 3</span> <span class="food-carbs">0g كارب</span></li>
-                        <li><span class="food-name">البقوليات</span> <span class="food-carbs">15g كارب/حصة</span></li>
-                        <li><span class="food-name">الألبان قليلة الدسم</span> <span class="food-carbs">6-12g كارب/حصة</span></li>
-                    </ul>
-                </div>
-                
-                <div class="guide-card">
-                    <h3><i class="fas fa-times-circle" style="color: red;"></i> أغذية يجب تجنبها أو تقليلها</h3>
-                    <ul class="food-list">
-                        <li>المشروبات الغازية والسكرية</li>
-                        <li>الحلويات والسكريات المكررة</li>
-                        <li>الأطعمة المقلية</li>
-                        <li>الدهون المتحولة</li>
-                        <li>الوجبات السريعة</li>
-                        <li>الخبز الأبيض والمعكرونة</li>
-                        <li>الفواكه المجففة والعصائر المركزة</li>
-                        <li>اللحوم المصنعة والغنية بالدهون</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <!-- قسم الحاسبة -->
-            <div class="calculator-section" id="calculatorSection">
-                <h2 class="section-title"><i class="fas fa-calculator"></i> حاسبة جرعة الأنسولين</h2>
-                <p>استخدم هذه الحاسبة لتحديد جرعة الأنسولين المناسبة بناءً على طعامك وقراءات السكر</p>
-                
-                <div class="settings-header">
-                    <h3 class="section-title"><i class="fas fa-cog"></i> الإعدادات الشخصية</h3>
-                </div>
-                
-                <div class="input-group">
-                    <label for="carbRatio">معامل الكارب (عدد جرامات الكاربوهيدرات التي تغطيها 1 وحدة أنسولين)</label>
-                    <input type="number" id="carbRatio" step="1" min="1" placeholder="مثال: 15 (يعني أن 1 وحدة أنسولين تغطي 15 جرام كارب)">
-                    <div class="error" id="carbRatioError">يجب إدخال معامل الكارب بشكل صحيح (قيمة رقمية أكبر من الصفر)</div>
-                </div>
-                
-                <div class="input-group">
-                    <label for="correctionFactor">معامل التصحيح (عدد النقاط التي ينخفضها السكر بجرعة 1 وحدة أنسولين)</label>
-                    <input type="number" id="correctionFactor" step="1" min="1" placeholder="مثال: 50 (يعني أن 1 وحدة أنسولين تخفض السكر 50 نقطة)">
-                    <div class="error" id="correctionFactorError">يجب إدخال معامل التصحيح بشكل صحيح (قيمة رقمية أكبر من الصفر)</div>
-                </div>
-                
-                <div class="success-message" id="settingsSuccess">تم حفظ الإعدادات بنجاح!</div>
-                
-                <h3 class="section-title"><i class="fas fa-utensils"></i> إدارة الأطعمة المخصصة</h3>
-                
-                <div class="food-manager" id="foodManager">
-                    <div class="food-manager-header">
-                        <h3>إضافة طعام جديد</h3>
-                        <button class="btn btn-secondary" onclick="toggleFoodManager()"><i class="fas fa-times"></i> إغلاق</button>
-                    </div>
-                    
-                    <div class="food-manager-form">
-                        <input type="text" id="newFoodName" placeholder="اسم الطعام">
-                        <input type="number" id="newFoodFactor" step="0.01" min="0" placeholder="معامل الكربوهيدرات">
-                        <select id="newFoodCategory">
-                            <option value="breakfast">وجبة الفطور</option>
-                            <option value="lunch">وجبة الغداء</option>
-                            <option value="dinner">وجبة العشاء</option>
-                            <option value="snack">وجبة خفيفة</option>
-                        </select>
-                        <button class="btn btn-success" onclick="addCustomFood()"><i class="fas fa-plus"></i> إضافة</button>
-                    </div>
-                    
-                    <div class="custom-foods-list">
-                        <h4>الأطعمة المضافة:</h4>
-                        <div id="customFoodsContainer"></div>
-                    </div>
-                </div>
-                
-                <button class="btn" onclick="toggleFoodManager()" style="margin-bottom: 20px;"><i class="fas fa-plus-circle"></i> إدارة الأطعمة المخصصة</button>
-                
-                <h3 class="section-title"><i class="fas fa-utensils"></i> الوجبات اليومية</h3>
-                
-                <div class="meal-container">
-                    <div class="meal-title"><i class="fas fa-sun"></i> وجبة الفطار</div>
-                    <div class="input-group">
-                        <label for="breakfastMeal">اختر نوع الطعام</label>
-                        <select id="breakfastMeal" onchange="updateFoodFactor('breakfast')">
-                            <option value="">-- اختر نوع الطعام --</option>
-<option value="0.55">عيش فينو (0.55 كارب لكل جرام)</option>
-<option value="0.50">عيش بلدي أسمر (0.50 كارب لكل جرام)</option>
-<option value="0.56">عيش محمص (0.56 كارب لكل جرام)</option>
-<option value="0.50">عيش بلدي أبيض (0.50 كارب لكل جرام)</option>
-<option value="0.60">بقسماط (0.60 كارب لكل جرام)</option>
-<option value="0.65">عيش فينو المعالجم (0.65 كارب لكل جرام)</option>
-<option value="0.72">بقسماط مطحون ناعم (0.72 كارب لكل جرام)</option>
-<option value="0.58">عيش شامي (0.58 كارب لكل جرام)</option>
-<option value="0.54">عيش الذرة (0.54 كارب لكل جرام)</option>
-                            <option value="custom">أخرى (أدخل المعامل يدوياً)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="food-selection-container" id="breakfastCustomFoods" style="display: none;">
-                        <label>أو اختر من أطعمتك المخصصة:</label>
-                        <div class="food-selection-list" id="breakfastCustomList"></div>
-                    </div>
-                    
-                    <div class="custom-factor" id="customBreakfastFactor">
-                        <label for="breakfastCustomFactor">معامل الكربوهيدرات للطعام (كم جرام كاربوهيدرات في كل 1 جرام طعام)</label>
-                        <input type="number" id="breakfastCustomFactor" step="0.01" min="0" placeholder="مثال: 0.35" oninput="updateCustomFactor('breakfast', this.value)">
-                    </div>
-                    <div class="input-group">
-                        <label for="breakfastGrams">كمية الطعام بالجرام</label>
-                        <input type="number" id="breakfastGrams" min="0" placeholder="أدخل الوزن بالجرام">
-                    </div>
-                </div>
-                
-                <div class="meal-container">
-                    <div class="meal-title"><i class="fas fa-sun"></i> وجبة الغداء</div>
-                    <div class="input-group">
-                        <label for="lunchMeal">اختر نوع الطعام</label>
-                        <select id="lunchMeal" onchange="updateFoodFactor('lunch')">
-                            <option value="">-- اختر نوع الطعام --</option>
-                            <option value="0.25">شعرية محمرة (0.25 كارب لكل جرام)</option>
-<option value="0.30">أرز أبيض مصري (0.30 كارب لكل جرام)</option>
-<option value="0.25">شعرية مسلوقة (0.25 كارب لكل جرام)</option>
-<option value="0.30">أرز أبيض مصري بالشعرية (0.30 كارب لكل جرام)</option>
-<option value="1.50">لسان عصفور محمر أو مسلوق (1.50 كارب لكل جرام)</option>
-<option value="0.30">أرز أبيض مصري صيادية (0.30 كارب لكل جرام)</option>
-<option value="0.30">مكرونة مسلوقة (0.30 كارب لكل جرام)</option>
-<option value="0.38">أرز بسمتي أبيض (0.38 كارب لكل جرام)</option>
-<option value="0.35">نودلز سادة (0.35 كارب لكل جرام)</option>
-<option value="0.33">أرز بسمتي أسمر (0.33 كارب لكل جرام)</option>
-<option value="0.99">برغل مطبوخ (0.99 كارب لكل جرام)</option>
-<option value="0.22">فاصوليا حمراء (0.22 كارب لكل جرام)</option>
-<option value="0.99">بازلاء مسلوقة (0.99 كارب لكل جرام)</option>
-<option value="0.24">فاصوليا سوداء (0.24 كارب لكل جرام)</option>
-<option value="0.77">حمص (0.77 كارب لكل جرام)</option>
-<option value="0.26">فول مدمس (0.26 كارب لكل جرام)</option>
-<option value="0.20">عدس (0.20 كارب لكل جرام)</option>
-<option value="0.21">لوبيا (0.21 كارب لكل جرام)</option>
-<option value="0.20">عدس أسمر (جبة) مسلوق (0.20 كارب لكل جرام)</option>
-<option value="0.25">فاصوليا بيضاء (0.25 كارب لكل جرام)</option>
-                            <option value="0.02">خس (0.02 كارب لكل جرام)</option>
-<option value="0.025">خيار/قتلة (0.025 كارب لكل جرام)</option>
-<option value="0.04">سبانخ مسلوقة (0.04 كارب لكل جرام)</option>
-<option value="0.026">طماطم (0.026 كارب لكل جرام)</option>
-<option value="0.05">طماطم مجففة (0.05 كارب لكل جرام)</option>
-<option value="0.05">فاصوليا خضراء على البخار (0.05 كارب لكل جرام)</option>
-<option value="0.045">فاصوليا خضراء مطبوخة (0.045 كارب لكل جرام)</option>
-<option value="0.04">فلفل بأنواعه (0.04 كارب لكل جرام)</option>
-<option value="0.05">قرع عسلي مسلوق (0.05 كارب لكل جرام)</option>
-<option value="0.04">قرنبيط مسلوق (0.04 كارب لكل جرام)</option>
-<option value="0.04">قرنبيط/زهرة مسلوقة (0.04 كارب لكل جرام)</option>
-<option value="0.09">قرنبيط/زهرة مقلية بالنقيع (0.09 كارب لكل جرام)</option>
-<option value="0.05">كرنب مسلوق (0.05 كارب لكل جرام)</option>
-<option value="0.065">كوسا مطبوخة (0.065 كارب لكل جرام)</option>
-<option value="0.066">مشروم/عش الغراب (0.066 كارب لكل جرام)</option>
-<option value="0.08">ملوخية مطبوخة (0.08 كارب لكل جرام)</option>
-<option value="0.02">باذنجان مشوي/مقلي (0.02 كارب لكل جرام)</option>
-<option value="0.09">باذنجان مقلي بالنقيع (دقيق ولبن وبيض) (0.09 كارب لكل جرام)</option>
-<option value="0.05">بامية مسلوقة (0.05 كارب لكل جرام)</option>
-<option value="0.04">بروكلي على البخار (0.04 كارب لكل جرام)</option>
-<option value="0.04">بروكلي مسلوق/نيء (0.04 كارب لكل جرام)</option>
-<option value="0.05">بسلة بالجزر مطبوخة (0.05 كارب لكل جرام)</option>
-<option value="0.05">بقدونس (0.05 كارب لكل جرام)</option>
-<option value="0.07">بطاطا مسلوقة بالقشرة (0.07 كارب لكل جرام)</option>
-<option value="0.08">بطاطا مشوية بقشرها بدون دهون (0.08 كارب لكل جرام)</option>
-<option value="0.07">بطاطس مسلوقة (0.07 كارب لكل جرام)</option>
-<option value="0.09">بطاطس مقلية (0.09 كارب لكل جرام)</option>
-<option value="0.08">بطاطس مهرسة باللبن (بوريه) (0.08 كارب لكل جرام)</option>
-<option value="0.05">بنجر (0.05 كارب لكل جرام)</option>
-<option value="0.05">جزر (0.05 كارب لكل جرام)</option>
-<option value="0.06">جزر مسلوق (0.06 كارب لكل جرام)</option>
-<option value="0.05">خرشوف مسلوق (0.05 كارب لكل جرام)</option>
-<div>
 
-<option value="0.09">أفوكادو (0.09 كارب لكل جرام)</option>
-<option value="0.07">أفوكادو مقشرة بدون بذرة (0.07 كارب لكل جرام)</option>
-<option value="0.13">أناناس طازج (0.13 كارب لكل جرام)</option>
-<option value="0.06">بابايا (0.06 كارب لكل جرام)</option>
-<option value="0.13">برتقال (0.13 كارب لكل جرام)</option>
-<option value="0.11">برقوق (0.11 كارب لكل جرام)</option>
-<option value="0.08">بطيخ (0.08 كارب لكل جرام)</option>
-<option value="0.75">بلح (0.75 كارب لكل جرام)</option>
-<option value="0.75">تمر (0.75 كارب لكل جرام)</option>
-<option value="0.14">تفاح (0.14 كارب لكل جرام)</option>
-<option value="0.12">توت أحمر (0.12 كارب لكل جرام)</option>
-<option value="0.15">توت أزرق (0.15 كارب لكل جرام)</option>
-<option value="0.10">توت أسود (0.10 كارب لكل جرام)</option>
-<option value="0.19">توت بري (0.19 كارب لكل جرام)</option>
-<option value="0.09">تين برشومي (0.09 كارب لكل جرام)</option>
-<option value="0.09">تين شوكي (0.09 كارب لكل جرام)</option>
-<option value="0.08">جريب فروت (0.08 كارب لكل جرام)</option>
-<option value="0.14">جوافة (0.14 كارب لكل جرام)</option>
-<option value="0.19">حب رمان (0.19 كارب لكل جرام)</option>
-<option value="0.10">خوخ (0.10 كارب لكل جرام)</option>
-<option value="0.18">عنب (0.18 كارب لكل جرام)</option>
-<option value="0.07">فراولة (0.07 كارب لكل جرام)</option>
-<option value="0.05">قرع عسلي / يقطين مسلوق (0.05 كارب لكل جرام)</option>
-<option value="0.20">كاكا (0.20 كارب لكل جرام)</option>
-<option value="0.16">كرز (0.16 كارب لكل جرام)</option>
-<option value="0.16">كمثري (0.16 كارب لكل جرام)</option>
-<option value="0.09">كنتالوب (0.09 كارب لكل جرام)</option>
-<option value="0.15">كيوي (0.15 كارب لكل جرام)</option>
-<option value="0.16">مانجو (0.16 كارب لكل جرام)</option>
-<option value="0.012">مشمش (0.12 كارب لكل جرام)</option>
-<option value="0.23">موز (0.23 كارب لكل جرام)</option>
-<option value="0.13">يوسفي (0.13 كارب لكل جرام)</option>
+  <h1 class="page-title">معاينة الخطوط — Bold Arabic</h1>
+  <p class="page-sub">خطوط عربية حديثة بأوزان ثقيلة (Bold / ExtraBold) للواجهات</p>
 
-                            
-                            <option value="custom">أخرى (أدخل المعامل يدوياً)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="food-selection-container" id="lunchCustomFoods" style="display: none;">
-                        <label>أو اختر من أطعمتك المخصصة:</label>
-                        <div class="food-selection-list" id="lunchCustomList"></div>
-                    </div>
-                    
-                    <div class="custom-factor" id="customLunchFactor">
-                        <label for="lunchCustomFactor">معامل الكربوهيدرات للطعام (كم جرام كاربوهيدرات في كل 1 جرام طعام)</label>
-                        <input type="number" id="lunchCustomFactor" step="0.01" min="0" placeholder="مثال: 0.35" oninput="updateCustomFactor('lunch', this.value)">
-                    </div>
-                    <div class="input-group">
-                        <label for="lunchGrams">كمية الطعام بالجرام</label>
-                        <input type="number" id="lunchGrams" min="0" placeholder="أدخل الوزن بالجرام">
-                    </div>
-                </div>
-                
-                <div class="meal-container">
-                    <div class="meal-title"><i class="fas fa-moon"></i> وجبة العشاء</div>
-                    <div class="input-group">
-                        <label for="dinnerMeal">اختر نوع الطعام</label>
-                        <select id="dinnerMeal" onchange="updateFoodFactor('dinner')">
-                            <option value="">-- اختر نوع الطعام --</option>
-<option value="0.17">بندق (0.17 كارب لكل جرام)</option>
-<option value="0.63">فشار بدون زيت (0.63 كارب لكل جرام)</option>
-<option value="0.07">ترمس مسلوق (0.07 كارب لكل جرام)</option>
-<option value="0.16">فول سوداني (0.16 كارب لكل جرام)</option>
-<option value="0.75">تمر (بدون نوي) (0.75 كارب لكل جرام)</option>
-<option value="0.63">قراصيا (برقوق مجفف) (0.63 كارب لكل جرام)</option>
-<option value="0.63">تينية (تين مجفف) (0.36 كارب لكل جرام)</option>
-<option value="0.88">قمر الدين (0.88 كارب لكل جرام)</option>
-<option value="0.23">جوز هند مبشور (0.23 كارب لكل جرام)</option>
-<option value="0.30">كاجو (0.30 كارب لكل جرام)</option>
-<option value="0.21">حبة محمصة (0.21 كارب لكل جرام)</option>
-<option value="0.53">كستناء / أبو فروة (0.53 كارب لكل جرام)</option>
-<option value="0.80">زبيب (عنب مجفف) (0.80 كارب لكل جرام)</option>
-<option value="0.11">لب أبيض (0.11 كارب لكل جرام)</option>
-<option value="0.26">سمسم محمص (0.26 كارب لكل جرام)</option>
-<option value="0.18">لب أسمر (0.18 كارب لكل جرام)</option>
-<option value="0.13">صنوبر (0.13 كارب لكل جرام)</option>
-<option value="0.18">لب سوري (0.18 كارب لكل جرام)</option>
-<option value="0.14">عين جمل (0.14 كارب لكل جرام)</option>
-<option value="0.20">لوز (0.20 كارب لكل جرام)</option>
-<option value="0.27">فستق (0.27 كارب لكل جرام)</option>
-<option value="0.62">مشمشية (مشمش مجفف) (0.62 كارب لكل جرام)</option>
-<option value="0.37">فشار الميكروويف (0.37 كارب لكل جرام)</option>
-<option value="0.22">مكسرات مشكلة (0.22 كارب لكل جرام)</option>
-<option value="0.48">فشار بالزيت (0.48 كارب لكل جرام)</option>
-                            <option value="custom">أخرى (أدخل المعامل يدوياً)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="food-selection-container" id="dinnerCustomFoods" style="display: none;">
-                        <label>أو اختر من أطعمتك المخصصة:</label>
-                        <div class="food-selection-list" id="dinnerCustomList"></div>
-                    </div>
-                    
-                    <div class="custom-factor" id="customDinnerFactor">
-                        <label for="dinnerCustomFactor">معامل الكربوهيدرات للطعام (كم جرام كاربوهيدرات في كل 1 جرام طعام)</label>
-                        <input type="number" id="dinnerCustomFactor" step="0.01" min="0" placeholder="مثال: 0.35" oninput="updateCustomFactor('dinner', this.value)">
-                    </div>
-                    <div class="input-group">
-                        <label for="dinnerGrams">كمية الطعام بالجرام</label>
-                        <input type="number" id="dinnerGrams" min="0" placeholder="أدخل الوزن بالجرام">
-                    </div>
-                </div>
+  <div class="grid">
 
-                <!-- إضافة وجبة خفيفة -->
-                <div class="meal-container">
-                    <div class="meal-title"><i class="fas fa-coffee"></i> وجبة خفيفة</div>
-                    <div class="input-group">
-                        <label for="snackMeal">اختر نوع الطعام</label>
-                        <select id="snackMeal" onchange="updateFoodFactor('snack')">
-                            <option value="">-- اختر نوع الطعام --</option>
-                            <option value="0.6">مكسرات (0.6 كارب لكل جرام)</option>
-                            <option value="0.7">فواكه المجففة (0.7 كارب لكل جرام)</option>
-                            <option value="0.3">زبادي (0.3 كارب لكل جرام)</option>
-                            <option value="0.5">كيك صغير (0.5 كارب لكل جرام)</option>
-                            <option value="0.4">بسكويت (0.4 كارب لكل جرام)</option>
-                            <option value="custom">أخرى (أدخل المعامل يدوياً)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="food-selection-container" id="snackCustomFoods" style="display: none;">
-                        <label>أو اختر من أطعمتك المخصصة:</label>
-                        <div class="food-selection-list" id="snackCustomList"></div>
-                    </div>
-                    
-                    <div class="custom-factor" id="customSnackFactor">
-                        <label for="snackCustomFactor">معامل الكربوهيدرات للطعام (كم جرام كاربوهيدرات في كل 1 جرام طعام)</label>
-                        <input type="number" id="snackCustomFactor" step="0.01" min="0" placeholder="مثال: 0.35" oninput="updateCustomFactor('snack', this.value)">
-                    </div>
-                    <div class="input-group">
-                        <label for="snackGrams">كمية الطعام بالجرام</label>
-                        <input type="number" id="snackGrams" min="0" placeholder="أدخل الوزن بالجرام">
-                    </div>
-                </div>
-                
-                <h3 class="section-title"><i class="fas fa-tachometer-alt"></i> قراءات السكر</h3>
-                
-                <div class="input-group">
-                    <label for="currentSugar">نسبة السكر في الدم حالياً (مجم/ديسيلتر)</label>
-                    <input type="number" id="currentSugar" min="0" placeholder="أدخل قراءة السكر الحالية">
-                    <div class="error" id="currentSugarError">يجب إدخال قراءة السكر الحالية بشكل صحيح</div>
-                </div>
-                
-                <div class="input-group">
-                    <label for="targetSugar">نسبة السكر المستهدفة (مجم/ديسيلتر)</label>
-                    <input type="number" id="targetSugar" min="0" placeholder="أدخل القراءة المستهدفة">
-                    <div class="error" id="targetSugarError">يجب إدخال القراءة المستهدفة بشكل صحيح</div>
-                </div>
-                
-                <button class="btn btn-calculate" onclick="calculateInsulin()"><i class="fas fa-calculator"></i> حساب جرعة الأنسولين</button>
-                
-                <div class="calculation-steps" id="calculationSteps">
-                    <h3>خطوات الحساب:</h3>
-                    <div id="stepsDetails"></div>
-                </div>
-               
-                <div class="result-container" id="resultContainer">
-                    <div class="result-title">جرعة الأنسولين المطلوبة</div>
-                    <div class="insulin-dose" id="insulinDose">0</div>
-                    <div class="units">وحدة</div>
-                    <button class="btn btn-success" onclick="saveCalculation()" style="margin-top: 15px;"><i class="fas fa-save"></i> حفظ الحساب</button>
-                </div>
-                
-                <div class="settings-buttons">
-                    <button class="btn btn-success" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
-                    <button class="btn btn-secondary" onclick="loadSettings()"><i class="fas fa-download"></i> استعادة الإعدادات</button>
-                    <button class="btn btn-danger" onclick="clearSettings()"><i class="fas fa-trash"></i> مسح الإعدادات</button>
-                </div>
-                
-                <div class="disclaimer">
-                    <strong>ملاحظة:</strong> هذه الحاسبة للأغراض التعليمية فقط. يرجى استشارة الطبيب المعالج قبل أخذ أي جرعة أنسولين. القيم الحسابية تقريبية وقد تختلف حسب حالة كل شخص.
-                </div>
-            </div>
-            
-            <!-- قسم السجل -->
-            <div class="history-section" id="historySection">
-                <h2 class="section-title"><i class="fas fa-history"></i> سجل جرعات الأنسولين</h2>
-                <p>هنا يمكنك عرض الحسابات السابقة التي قمت بها:</p>
-                <div class="history-list" id="historyList">
-                    <!-- سيتم ملء هذا القسم بالحسابات السابقة -->
-                </div>
-                <button class="btn btn-danger" onclick="clearHistory()" style="margin-top: 15px;"><i class="fas fa-trash"></i> مسح السجل</button>
-            </div>
-            
-            <!-- قسم النصائح -->
-            <div class="tips-section" id="tipsSection">
-                <h2 class="section-title"><i class="fas fa-lightbulb"></i> نصائح غذائية لمرضى السكري</h2>
-                
-                <div class="guide-card">
-                    <h3><i class="fas fa-apple-alt"></i> نصائح عامة للتغذية</h3>
-                    <ul class="food-list">
-                        <li>تناول وجبات صغيرة ومتعددة خلال اليوم (5-6 وجبات)</li>
-                        <li>احرص على تناول الألياف الغذائية الموجودة في الخضروات والفواكه والحبوب الكاملة</li>
-                        <li>قلل من تناول الدهون المشبعة والمتحولة</li>
-                        <li>اشرب كميات كافية من الماء (8-10 أكواب يومياً)</li>
-                        <li>اختر الكربوهيدرات المعقدة بدلاً من البسيطة</li>
-                        <li>تناول البروتينات قليلة الدهون مثل الأسماك والدجاج بدون جلد</li>
-                    </ul>
-                </div>
-                
-                <div class="guide-card">
-                    <h3><i class="fas fa-heart"></i> نصائح للتعايش مع السكري</h3>
-                    <ul class="food-list">
-                        <li>مارس الرياضة بانتظام (30 دقيقة على الأقل يومياً)</li>
-                        <li>احرص على متابعة مستوى السكر في الدم بانتظام</li>
-                        <li>التزم بمواعيد الأدوية والأنسولين كما يصفها الطبيب</li>
-                        <li>احرص على الفحوصات الدورية للعيون والكلى والأعصاب</li>
-                        <li>تجنب التوتر والضغوط النفسية</li>
-                        <li>احصل على قسط كافٍ من النوم (7-8 ساعات يومياً)</li>
-                    </ul>
-                </div>
-                
-                <div class="guide-card">
-                    <h3><i class="fas fa-exclamation-triangle"></i> علامات انخفاض أو ارتفاع السكر</h3>
-                    <ul class="food-list">
-                        <li><strong>علامات انخفاض السكر:</strong> التعرق، الرعشة، الجوع، الدوخة، عدم وضوح الرؤية</li>
-                        <li><strong>علامات ارتفاع السكر:</strong> العطش الشديد، التبول المتكرر، التعب، الغثيان</li>
-                        <li>احرص على قياس السكر عند الشعور بأي من هذه الأعراض</li>
-                        <li>استشر الطبيب إذا تكررت حالات الانخفاض أو الارتفاع الشديد</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+    <!-- IBM Plex Sans Arabic -->
+    <div class="card">
+      <h2>IBM Plex Sans Arabic <span class="badge badge-bold">Bold 700</span></h2>
+      <div class="label">Google Fonts · 7 أوزان (Thin → Bold)</div>
+      <div class="sample">
+        <div class="meta">عنوان كبير (ExtraBold)</div>
+        <div class="ar-big font-plex">المكتبات الخاصة</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص عادي (SemiBold)</div>
+        <div class="ar-normal font-plex">لازم نوضح كل المعلومات اللي مطلوبه في المكالمه، ونتأكد إن العميل فاهم كل خطوة.</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص صغير (Medium)</div>
+        <div class="ar-small font-plex">مرت ساعتان على دخولك! يرجى مراجعة المهام المعلقة.</div>
+      </div>
     </div>
 
-    <script>
-        // مصفوفات لتخزين الأطعمة المخصصة لكل وجبة
-        let customFoods = {
-            breakfast: JSON.parse(localStorage.getItem('breakfastFoods')) || [],
-            lunch: JSON.parse(localStorage.getItem('lunchFoods')) || [],
-            dinner: JSON.parse(localStorage.getItem('dinnerFoods')) || [],
-            snack: JSON.parse(localStorage.getItem('snackFoods')) || []
-        };
+    <!-- Noto Sans Arabic -->
+    <div class="card">
+      <h2>Noto Sans Arabic <span class="badge badge-bold">Bold 800</span></h2>
+      <div class="label">Google Fonts · Variable 100–900</div>
+      <div class="sample">
+        <div class="meta">عنوان كبير (ExtraBold)</div>
+        <div class="ar-big font-noto">المكتبات الخاصة</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص عادي (SemiBold)</div>
+        <div class="ar-normal font-noto">لازم نوضح كل المعلومات اللي مطلوبه في المكالمه، ونتأكد إن العميل فاهم كل خطوة.</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص صغير (Medium)</div>
+        <div class="ar-small font-noto">مرت ساعتان على دخولك! يرجى مراجعة المهام المعلقة.</div>
+      </div>
+    </div>
 
-        // مصفوفة لتخزين سجل الحسابات
-        let calculationHistory = JSON.parse(localStorage.getItem('calculationHistory')) || [];
-        
-        // دالة لعرض الأقسام
-        function showSection(sectionName) {
-            // إخفاء جميع الأقسام أولاً
-            document.querySelectorAll('.welcome-section, .food-types-section, .calculator-section, .history-section, .tips-section').forEach(section => {
-                section.style.display = 'none';
-            });
-            
-            // إزالة النشاط من جميع عناصر القائمة
-            document.querySelectorAll('.health-nav a').forEach(item => {
-                item.classList.remove('active');
-            });
-            
-            // إضافة النشاط للعنصر المحدد
-            event.target.classList.add('active');
-            
-            // إظهار القسم المطلوب
-            if (sectionName === 'welcome') {
-                document.getElementById('welcomeSection').style.display = 'flex';
-            } else if (sectionName === 'foodTypes') {
-                document.getElementById('foodTypesSection').style.display = 'block';
-            } else if (sectionName === 'calculator') {
-                document.getElementById('calculatorSection').style.display = 'block';
-                updateCustomFoodsLists();
-            } else if (sectionName === 'history') {
-                document.getElementById('historySection').style.display = 'block';
-                updateHistoryList();
-            } else if (sectionName === 'tips') {
-                document.getElementById('tipsSection').style.display = 'block';
-            }
-        }
-        
-        // دالة لإظهار/إخفاء مدير الأطعمة
-        function toggleFoodManager() {
-            const foodManager = document.getElementById('foodManager');
-            if (foodManager.style.display === 'none' || foodManager.style.display === '') {
-                foodManager.style.display = 'block';
-                updateCustomFoodsDisplay();
-            } else {
-                foodManager.style.display = 'none';
-            }
-        }
-        
-        // دالة لتحديث عرض الأطعمة المخصصة
-        function updateCustomFoodsDisplay() {
-            const container = document.getElementById('customFoodsContainer');
-            container.innerHTML = '';
-            
-            let hasFoods = false;
-            
-            for (const category in customFoods) {
-                if (customFoods[category].length > 0) {
-                    hasFoods = true;
-                    const categoryTitle = document.createElement('h4');
-                    categoryTitle.textContent = getCategoryName(category);
-                    container.appendChild(categoryTitle);
-                    
-                    customFoods[category].forEach((food, index) => {
-                        const foodItem = document.createElement('div');
-                        foodItem.className = 'custom-food-item';
-                        foodItem.innerHTML = `
-                            <div class="custom-food-info">
-                                <div class="custom-food-name">${food.name}</div>
-                                <div class="custom-food-factor">معامل الكربوهيدرات: ${food.factor}</div>
-                            </div>
-                            <div class="custom-food-actions">
-                                <button class="btn btn-danger" onclick="deleteCustomFood('${category}', ${index})"><i class="fas fa-trash"></i></button>
-                            </div>
-                        `;
-                        container.appendChild(foodItem);
-                    });
-                }
-            }
-            
-            if (!hasFoods) {
-                container.innerHTML = '<p>لا توجد أطعمة مخصصة مضافة بعد.</p>';
-            }
-        }
-        
-        // دالة للحصول على اسم الوجبة بالعربية
-        function getCategoryName(category) {
-            switch(category) {
-                case 'breakfast': return 'وجبة الفطور';
-                case 'lunch': return 'وجبة الغداء';
-                case 'dinner': return 'وجبة العشاء';
-                case 'snack': return 'وجبة خفيفة';
-                default: return category;
-            }
-        }
-        
-        // دالة لإضافة طعام مخصص
-        function addCustomFood() {
-            const name = document.getElementById('newFoodName').value.trim();
-            const factor = parseFloat(document.getElementById('newFoodFactor').value);
-            const category = document.getElementById('newFoodCategory').value;
-            
-            if (!name || isNaN(factor) || factor <= 0) {
-                alert('يرجى إدخال اسم الطعام ومعامل الكربوهيدرات بشكل صحيح');
-                return;
-            }
-            
-            customFoods[category].push({ name, factor });
-            
-            // حفظ في localStorage
-            localStorage.setItem(`${category}Foods`, JSON.stringify(customFoods[category]));
-            
-            // تحديث الواجهة
-            updateCustomFoodsDisplay();
-            updateCustomFoodsLists();
-            
-            // مسح الحقول
-            document.getElementById('newFoodName').value = '';
-            document.getElementById('newFoodFactor').value = '';
-            
-            alert('تم إضافة الطعام بنجاح!');
-        }
-        
-        // دالة لحذف طعام مخصص
-        function deleteCustomFood(category, index) {
-            if (confirm('هل أنت متأكد من أنك تريد حذف هذا الطعام؟')) {
-                customFoods[category].splice(index, 1);
-                localStorage.setItem(`${category}Foods`, JSON.stringify(customFoods[category]));
-                updateCustomFoodsDisplay();
-                updateCustomFoodsLists();
-            }
-        }
-        
-        // دالة لتحديث قوائم الأطعمة المخصصة في كل وجبة
-        function updateCustomFoodsLists() {
-            const categories = ['breakfast', 'lunch', 'dinner', 'snack'];
-            
-            categories.forEach(category => {
-                const listElement = document.getElementById(`${category}CustomList`);
-                listElement.innerHTML = '';
-                
-                if (customFoods[category].length === 0) {
-                    listElement.innerHTML = '<p>لا توجد أطعمة مخصصة لهذه الوجبة</p>';
-                    return;
-                }
-                
-                customFoods[category].forEach(food => {
-                    const item = document.createElement('div');
-                    item.className = 'food-selection-item';
-                    item.textContent = `${food.name} (معامل: ${food.factor})`;
-                    item.onclick = () => selectCustomFood(category, food);
-                    listElement.appendChild(item);
-                });
-            });
-        }
-        
-        // دالة لاختيار طعام مخصص من القائمة
-        function selectCustomFood(category, food) {
-            // تعيين قيمة القائمة المنسدلة إلى "أخرى"
-            document.getElementById(`${category}Meal`).value = 'custom';
-            
-            // تعيين معامل الكربوهيدرات
-            document.getElementById(`${category}CustomFactor`).value = food.factor;
-            
-            // إظهار حقل الإدخال المخصص
-            document.getElementById(`custom${category.charAt(0).toUpperCase() + category.slice(1)}Factor`).style.display = 'block';
-            
-            // إخفاء قائمة الأطعمة المخصصة
-            document.getElementById(`${category}CustomFoods`).style.display = 'none';
-        }
-        
-        // دالة لتحديث معامل الطعام عند تغيير الاختيار
-        function updateFoodFactor(mealType) {
-            const selectElement = document.getElementById(`${mealType}Meal`);
-            const customFactorDiv = document.getElementById(`custom${mealType.charAt(0).toUpperCase() + mealType.slice(1)}Factor`);
-            const customFoodsDiv = document.getElementById(`${mealType}CustomFoods`);
-            
-            if (selectElement.value === 'custom') {
-                customFactorDiv.style.display = 'block';
-                customFoodsDiv.style.display = 'block';
-            } else {
-                customFactorDiv.style.display = 'none';
-                customFoodsDiv.style.display = 'none';
-                
-                // إذا كانت هناك قيمة محددة، تحديث حقل الإدخال المخصص
-                if (selectElement.value) {
-                    document.getElementById(`${mealType}CustomFactor`).value = selectElement.value;
-                }
-            }
-        }
-        
-        // دالة لتحديث معامل مخصص يدوياً
-        function updateCustomFactor(mealType, value) {
-            // يمكن استخدام هذه الدالة لأي عمليات إضافية عند تغيير المعامل يدوياً
-        }
-        
-        // تحسينات التحقق من الصحة
-        function validateInputs() {
-            let isValid = true;
-            
-            // التحقق من معامل الكارب
-            const carbRatio = parseFloat(document.getElementById('carbRatio').value);
-            if (isNaN(carbRatio) || carbRatio <= 0) {
-                document.getElementById('carbRatioError').style.display = 'block';
-                isValid = false;
-            } else {
-                document.getElementById('carbRatioError').style.display = 'none';
-            }
-            
-            // التحقق من معامل التصحيح
-            const correctionFactor = parseFloat(document.getElementById('correctionFactor').value);
-            if (isNaN(correctionFactor) || correctionFactor <= 0) {
-                document.getElementById('correctionFactorError').style.display = 'block';
-                isValid = false;
-            } else {
-                document.getElementById('correctionFactorError').style.display = 'none';
-            }
-            
-            // التحقق من قراءة السكر الحالية
-            const currentSugar = parseFloat(document.getElementById('currentSugar').value);
-            if (isNaN(currentSugar) || currentSugar < 0) {
-                document.getElementById('currentSugarError').style.display = 'block';
-                isValid = false;
-            } else {
-                document.getElementById('currentSugarError').style.display = 'none';
-            }
-            
-            // التحقق من القراءة المستهدفة
-            const targetSugar = parseFloat(document.getElementById('targetSugar').value);
-            if (isNaN(targetSugar) || targetSugar < 0) {
-                document.getElementById('targetSugarError').style.display = 'block';
-                isValid = false;
-            } else {
-                document.getElementById('targetSugarError').style.display = 'none';
-            }
-            
-            return isValid;
-        }
-        
-        // دالة محسنة لجمع بيانات الوجبة
-        function getMealData(mealType) {
-            const selectElement = document.getElementById(`${mealType}Meal`);
-            const grams = parseFloat(document.getElementById(`${mealType}Grams`).value) || 0;
-            
-            let factor;
-            if (selectElement.value === 'custom') {
-                // إذا اختار المستخدم "أخرى"، استخدم القيمة المخصصة
-                factor = parseFloat(document.getElementById(`${mealType}CustomFactor`).value) || 0;
-            } else {
-                // otherwise, use the selected value
-                factor = parseFloat(selectElement.value) || 0;
-            }
-            
-            // حساب الكربوهيدرات بدقة أكبر
-            const carbs = (factor * grams).toFixed(1);
-            
-            return {
-                factor: factor,
-                grams: grams,
-                carbs: parseFloat(carbs)
-            };
-        }
+    <!-- Tajawal -->
+    <div class="card">
+      <h2>Tajawal <span class="badge badge-bold">Bold 800</span></h2>
+      <div class="label">Google Fonts · 7 أوزان (200–900)</div>
+      <div class="sample">
+        <div class="meta">عنوان كبير (ExtraBold)</div>
+        <div class="ar-big font-tajawal">المكتبات الخاصة</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص عادي (Bold)</div>
+        <div class="ar-normal font-tajawal">لازم نوضح كل المعلومات اللي مطلوبه في المكالمه، ونتأكد إن العميل فاهم كل خطوة.</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص صغير (Medium)</div>
+        <div class="ar-small font-tajawal">مرت ساعتان على دخولك! يرجى مراجعة المهام المعلقة.</div>
+      </div>
+    </div>
 
-        // دالة لحفظ الحساب في السجل
-        function saveCalculation() {
-            const insulinDose = parseFloat(document.getElementById('insulinDose').textContent);
-            if (isNaN(insulinDose) || insulinDose <= 0) {
-                alert('لا يوجد حساب صحيح لحفظه');
-                return;
-            }
+    <!-- Almarai -->
+    <div class="card">
+      <h2>Almarai <span class="badge badge-bold">Bold 800</span></h2>
+      <div class="label">Google Fonts · 4 أوزان (300, 400, 700, 800)</div>
+      <div class="sample">
+        <div class="meta">عنوان كبير (ExtraBold)</div>
+        <div class="ar-big font-almarai">المكتبات الخاصة</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص عادي (Bold)</div>
+        <div class="ar-normal font-almarai">لازم نوضح كل المعلومات اللي مطلوبه في المكالمه، ونتأكد إن العميل فاهم كل خطوة.</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص صغير (Regular)</div>
+        <div class="ar-small font-almarai">مرت ساعتان على دخولك! يرجى مراجعة المهام المعلقة.</div>
+      </div>
+    </div>
 
-            const calculation = {
-                date: new Date().toLocaleString('ar-SA'),
-                dose: insulinDose,
-                breakfast: getMealData('breakfast'),
-                lunch: getMealData('lunch'),
-                dinner: getMealData('dinner'),
-                snack: getMealData('snack'),
-                currentSugar: parseFloat(document.getElementById('currentSugar').value),
-                targetSugar: parseFloat(document.getElementById('targetSugar').value)
-            };
+    <!-- Readex Pro -->
+    <div class="card">
+      <h2>Readex Pro <span class="badge badge-bold">Bold 700</span></h2>
+      <div class="label">Google Fonts · Variable · مصمم للقراءة</div>
+      <div class="sample">
+        <div class="meta">عنوان كبير (Bold)</div>
+        <div class="ar-big font-readex">المكتبات الخاصة</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص عادي (Medium)</div>
+        <div class="ar-normal font-readex">لازم نوضح كل المعلومات اللي مطلوبه في المكالمه، ونتأكد إن العميل فاهم كل خطوة.</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص صغير (Regular)</div>
+        <div class="ar-small font-readex">مرت ساعتان على دخولك! يرجى مراجعة المهام المعلقة.</div>
+      </div>
+    </div>
 
-            calculationHistory.unshift(calculation);
-            localStorage.setItem('calculationHistory', JSON.stringify(calculationHistory));
-            
-            alert('تم حفظ الحساب في السجل بنجاح!');
-            updateHistoryList();
-        }
+    <!-- Noto Kufi Arabic -->
+    <div class="card">
+      <h2>Noto Kufi Arabic <span class="badge badge-heavy">Heavy 800</span></h2>
+      <div class="label">Google Fonts · Kufi · للعناوين</div>
+      <div class="sample">
+        <div class="meta">عنوان كبير (ExtraBold)</div>
+        <div class="ar-big font-kufi">المكتبات الخاصة</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص عادي (Bold)</div>
+        <div class="ar-normal font-kufi">لازم نوضح كل المعلومات اللي مطلوبه في المكالمه، ونتأكد إن العميل فاهم كل خطوة.</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص صغير (Regular)</div>
+        <div class="ar-small font-kufi">مرت ساعتان على دخولك! يرجى مراجعة المهام المعلقة.</div>
+      </div>
+    </div>
 
-        // دالة لتحديث قائمة السجل
-        function updateHistoryList() {
-            const historyList = document.getElementById('historyList');
-            historyList.innerHTML = '';
+    <!-- Lalezar -->
+    <div class="card">
+      <h2>Lalezar <span class="badge badge-title">Display · Heavy</span></h2>
+      <div class="label">Google Fonts · وزن واحد ثقيل جداً · للعناوين الضخمة</div>
+      <div class="sample">
+        <div class="meta">عنوان كبير</div>
+        <div class="ar-big font-lalezar">المكتبات الخاصة</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص عادي</div>
+        <div class="ar-normal font-lalezar">لازم نوضح كل المعلومات اللي مطلوبه في المكالمه، ونتأكد إن العميل فاهم كل خطوة.</div>
+      </div>
+      <div class="sample">
+        <div class="meta">نص صغير</div>
+        <div class="ar-small font-lalezar">مرت ساعتان على دخولك! يرجى مراجعة المهام المعلقة.</div>
+      </div>
+    </div>
 
-            if (calculationHistory.length === 0) {
-                historyList.innerHTML = '<p>لا توجد حسابات سابقة</p>';
-                return;
-            }
+  </div>
 
-            calculationHistory.forEach((calculation, index) => {
-                const historyItem = document.createElement('div');
-                historyItem.className = 'history-item';
-                historyItem.innerHTML = `
-                    <div class="history-date">${calculation.date}</div>
-                    <div class="history-dose">جرعة الأنسولين: ${calculation.dose.toFixed(1)} وحدة</div>
-                    <div>السكر الحالي: ${calculation.currentSugar} - السكر المستهدف: ${calculation.targetSugar}</div>
-                    <button class="btn btn-danger" onclick="deleteHistoryItem(${index})" style="margin-top: 10px; padding: 5px 10px; font-size: 12px;">حذف</button>
-                `;
-                historyList.appendChild(historyItem);
-            });
-        }
+  <div class="note">
+    <strong>💡 ملاحظات سريعة:</strong><br><br>
+    • <strong>IBM Plex Sans Arabic</strong>: خط عصري ورسمي، 7 أوزان، ممتاز للواجهات الكثيفة. الأكثر استخداماً في التطبيقات الحديثة.<br><br>
+    • <strong>Noto Sans Arabic</strong>: متغير (100–900)، تغطية لغوية شاملة، بسيط ومألوف.<br><br>
+    • <strong>Tajawal</strong>: عصري وأنيق، 7 أوزان، مثالي للتطبيقات الاستهلاكية، أوزانه الثقيلة (700/800) قوية جداً.<br><br>
+    • <strong>Almarai</strong>: مقروئية ممتازة، 4 أوزان، وزن 800 قوي وواضح جداً.<br><br>
+    • <strong>Readex Pro</strong>: مصمم خصيصاً لسهولة القراءة، حروفه العريضة تحتاج مساحات أوسع.<br><br>
+    • <strong>Noto Kufi Arabic</strong>: خط كوفي هندسي، أوزانه الثقيلة (700/800) تعطي إحساس قوة وثبات. ممتاز للعناوين.<br><br>
+    • <strong>Lalezar</strong>: خط Display بوزن واحد ثقيل جداً. للعناوين الكبيرة فقط، مش مناسب للنصوص الطويلة.<br><br>
+    <strong>🎯 توصيتي:</strong> لو عايز خط قوي وواضح للواجهة كلها → <strong>IBM Plex Sans Arabic</strong> أو <strong>Tajawal</strong>. لو عايز خط للعناوين بس يكون ضخم → <strong>Noto Kufi Arabic</strong> أو <strong>Lalezar</strong>.
+  </div>
 
-        // دالة لحذف عنصر من السجل
-        function deleteHistoryItem(index) {
-            if (confirm('هل أنت متأكد من أنك تريد حذف هذا العنصر من السجل؟')) {
-                calculationHistory.splice(index, 1);
-                localStorage.setItem('calculationHistory', JSON.stringify(calculationHistory));
-                updateHistoryList();
-            }
-        }
-
-        // دالة لمسح السجل بالكامل
-        function clearHistory() {
-            if (confirm('هل أنت متأكد من أنك تريد مسح السجل بالكامل؟')) {
-                calculationHistory = [];
-                localStorage.removeItem('calculationHistory');
-                updateHistoryList();
-            }
-        }
-        
-        function calculateInsulin() {
-            // مسح النتائج السابقة
-            document.getElementById('resultContainer').style.display = 'none';
-            document.getElementById('calculationSteps').style.display = 'none';
-            
-            // التحقق من صحة المدخلات
-            if (!validateInputs()) {
-                return;
-            }
-            
-            // الحصول على القيم من الحقول
-            const carbRatio = parseFloat(document.getElementById('carbRatio').value);
-            const correctionFactor = parseFloat(document.getElementById('correctionFactor').value);
-            
-            // حساب كربوهيدرات الوجبات باستخدام الدالة المحسنة
-            const breakfastData = getMealData('breakfast');
-            const lunchData = getMealData('lunch');
-            const dinnerData = getMealData('dinner');
-            const snackData = getMealData('snack');
-            
-            const totalCarbs = breakfastData.carbs + lunchData.carbs + dinnerData.carbs + snackData.carbs;
-            
-            let stepsText = "<p><strong>حساب إجمالي الكربوهيدرات:</strong></p>";
-            
-            if (breakfastData.grams > 0) {
-                stepsText += `<p>الفطار: ${breakfastData.grams} جرام × ${breakfastData.factor} = ${breakfastData.carbs.toFixed(1)} جرام كاربوهيدرات</p>`;
-            }
-            
-            if (lunchData.grams > 0) {
-                stepsText += `<p>الغداء: ${lunchData.grams} جرام × ${lunchData.factor} = ${lunchData.carbs.toFixed(1)} جرام كاربوهيدرات</p>`;
-            }
-            
-            if (dinnerData.grams > 0) {
-                stepsText += `<p>العشاء: ${dinnerData.grams} جرام × ${dinnerData.factor} = ${dinnerData.carbs.toFixed(1)} جرام كاربوهيدرات</p>`;
-            }
-
-            if (snackData.grams > 0) {
-                stepsText += `<p>الوجبة الخفيفة: ${snackData.grams} جرام × ${snackData.factor} = ${snackData.carbs.toFixed(1)} جرام كاربوهيدرات</p>`;
-            }
-            
-            stepsText += `<p><strong>إجمالي الكربوهيدرات: ${totalCarbs.toFixed(1)} جرام</strong></p>`;
-            
-            // الحصول على قراءات السكر
-            const currentSugar = parseFloat(document.getElementById('currentSugar').value);
-            const targetSugar = parseFloat(document.getElementById('targetSugar').value);
-            
-            // حساب جرعة الوجبات (جرعة الانسولين للطعام)
-            const mealDose = totalCarbs / carbRatio;
-            stepsText += `<p><strong>جرعة الوجبات:</strong> ${totalCarbs.toFixed(1)} جرام كاربوهيدرات ÷ ${carbRatio} (معامل الكارب) = ${mealDose.toFixed(2)} وحدة</p>`;
-            
-            // حساب جرعة التصحيح (جرعة الانسولين لتصحيح السكر)
-            let correctionDose = 0;
-            if (currentSugar > targetSugar) {
-                correctionDose = (currentSugar - targetSugar) / correctionFactor;
-                stepsText += `<p><strong>جرعة التصحيح:</strong> (${currentSugar} - ${targetSugar}) ÷ ${correctionFactor} (معامل التصحيح) = ${correctionDose.toFixed(2)} وحدة</p>`;
-            } else {
-                stepsText += `<p><strong>جرعة التصحيح:</strong> السكر الحالي (${currentSugar}) أقل من أو يساوي المستهدف (${targetSugar})، لا تحتاج جرعة تصحيح</p>`;
-            }
-            
-            // الجرعة الكلية
-            const totalDose = mealDose + correctionDose;
-            stepsText += `<p><strong>الجرعة الكلية:</strong> ${mealDose.toFixed(2)} (وجبات) + ${correctionDose.toFixed(2)} (تصحيح) = <strong>${totalDose.toFixed(2)} وحدة</strong></p>`;
-            
-            // عرض النتيجة
-            if (totalDose >= 0) {
-                document.getElementById('insulinDose').textContent = totalDose.toFixed(1);
-                document.getElementById('resultContainer').style.display = 'block';
-                
-                // عرض خطوات الحساب
-                document.getElementById('stepsDetails').innerHTML = stepsText;
-                document.getElementById('calculationSteps').style.display = 'block';
-            }
-        }
-        
-        // دالة لحفظ الإعدادات
-        function saveSettings() {
-            const carbRatio = document.getElementById('carbRatio').value;
-            const correctionFactor = document.getElementById('correctionFactor').value;
-            
-            if (!carbRatio || !correctionFactor) {
-                alert('يرجى ملء جميع الحقول المطلوبة لحفظ الإعدادات');
-                return;
-            }
-            
-            const settings = {
-                carbRatio: carbRatio,
-                correctionFactor: correctionFactor
-            };
-            
-            localStorage.setItem('userSettings', JSON.stringify(settings));
-            
-            // إظهار رسالة النجاح
-            const successMessage = document.getElementById('settingsSuccess');
-            successMessage.style.display = 'block';
-            setTimeout(() => {
-                successMessage.style.display = 'none';
-            }, 3000);
-        }
-        
-        // دالة لتحميل الإعدادات
-        function loadSettings() {
-            const settings = JSON.parse(localStorage.getItem('userSettings'));
-            
-            if (settings) {
-                document.getElementById('carbRatio').value = settings.carbRatio;
-                document.getElementById('correctionFactor').value = settings.correctionFactor;
-                alert('تم تحميل الإعدادات بنجاح!');
-            } else {
-                alert('لا توجد إعدادات محفوظة مسبقاً');
-            }
-        }
-        
-        // دالة لمسح الإعدادات
-        function clearSettings() {
-            if (confirm('هل أنت متأكد من أنك تريد مسح جميع الإعدادات المحفوظة؟')) {
-                localStorage.removeItem('userSettings');
-                document.getElementById('carbRatio').value = '';
-                document.getElementById('correctionFactor').value = '';
-                alert('تم مسح الإعدادات بنجاح');
-            }
-        }
-        
-        // عند تحميل الصفحة، تحميل الإعدادات تلقائياً إذا كانت موجودة
-        document.addEventListener('DOMContentLoaded', function() {
-            const settings = JSON.parse(localStorage.getItem('userSettings'));
-            if (settings) {
-                document.getElementById('carbRatio').value = settings.carbRatio;
-                document.getElementById('correctionFactor').value = settings.correctionFactor;
-            }
-            
-            // تحميل الأطعمة المخصصة من localStorage
-            for (const category in customFoods) {
-                const savedFoods = localStorage.getItem(`${category}Foods`);
-                if (savedFoods) {
-                    customFoods[category] = JSON.parse(savedFoods);
-                }
-            }
-            
-            // إظهار قسم الترحيب فقط عند البدء
-            showSection('welcome');
-            
-            // إضافة تحقق أثناء الكتابة
-            const inputs = document.querySelectorAll('input');
-            inputs.forEach(input => {
-                input.addEventListener('input', function() {
-                    validateInputs();
-                });
-            });
-        });
-    </script>
 </body>
 </html>
